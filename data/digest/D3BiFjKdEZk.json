@@ -1,0 +1,200 @@
+{
+  "digest": "## Contesto generale della seduta\n\nL'Assemblea Regionale Siciliana si è riunita per esaminare e votare diversi articoli ed emendamenti della legge di stabilità regionale. Nel corso della seduta si sono registrati momenti di tensione politica e procedurale riguardo all'accantonamento di alcuni articoli, alla copertura finanziaria di specifiche norme e alla gestione dei fondi destinati a diversi settori strategici.\n\n## Principali argomenti discussi e dibattiti\n\nUn primo nodo centrale ha riguardato il patrimonio di edilizia residenziale pubblica (IACP), con un acceso confronto sulla manutenzione ordinaria e straordinaria degli alloggi popolari e sulla destinazione dei fondi alle diverse aziende dislocate sul territorio regionale. Un altro tema di forte rilevanza politica è stato l'articolo 70 relativo al contributo straordinario per le diocesi e la tutela del patrimonio monumentale ecclesiastico. I deputati hanno discusso sull'opportunità di estendere i benefici ad altri enti ecclesiastici o alle attività sociali e scolastiche, scontrandosi sulla necessità di mantenere la misura focalizzata sul recupero strutturale dei beni architettonici o di prevedere criteri di ripartizione più equi. Particolare attenzione è stata dedicata anche ai collegamenti marittimi con le isole minori, evidenziando l'impatto degli aumenti tariffari sui residenti.\n\nNel corso della seduta, l'aula ha affrontato temi di forte impatto sociale, come l'istituzione di un fondo triennale per il sostegno alle persone con disturbo da deficit di attenzione e iperattività (ADHD) e la prevenzione del rischio sismico attraverso l'istituzione di un osservatorio in provincia di Ragusa. Durante i lavori, l'Assemblea ha inoltre osservato un momento di cordoglio per la scomparsa del professor Bruno Pantaleone Cacopardo, illustre infettivologo catanese in prima linea durante la pandemia da Covid-19.\n\n## Decisioni chiave ed esiti delle votazioni\n\nL'Assemblea ha approvato numerosi articoli e relativi emendamenti, tra cui l'articolo 59 soppresso tramite votazione, l'articolo 57 sui collegamenti marittimi con emendamenti approvati, l'articolo 61 sulle intese con le forze dell'ordine, l'articolo 65 sul risanamento ambientale del sito ex Italcalcari e l'articolo 66 sulla riqualificazione dei piccoli teatri. È stato inoltre approvato l'articolo 70 sulle diocesi a seguito di vari emendamenti e discussioni sulle coperture finanziarie, l'articolo 73 con l'istituzione del fondo sperimentale triennale per l'ADHD e l'articolo 74 sull'osservatorio sismico. Verso la fine della seduta, a fronte delle difficoltà nel reperire coperture finanziarie immediate per alcuni emendamenti complessi e in assenza temporanea dell'assessore al bilancio, la presidenza ha disposto la sospensione temporanea dei lavori.\n\n## Questioni procedurali e tensioni politiche\n\nNon sono mancate critiche da parte dei gruppi di opposizione riguardo alla gestione dei lavori d'aula, in particolare sui criteri di accantonamento e stralcio degli articoli rispetto alle decisioni precedentemente adottate in commissione bilancio. I deputati hanno chiesto maggiore trasparenza e coerenza nella programmazione dei fondi e nella trattazione dei vari articoli finanziari.",
+  "categories": [
+    "Procedure parlamentari",
+    "Bilancio e finanze",
+    "Politiche sociali",
+    "Cultura e sport",
+    "Infrastrutture e trasporti"
+  ],
+  "people": [
+    {
+      "name": "Bruno Pantaleone Cacopardo",
+      "role": "Specialista in malattie infettive e professore"
+    },
+    {
+      "name": "Alessandro Aricò",
+      "role": "Assessore regionale alle Infrastrutture e alla Mobilità"
+    },
+    {
+      "name": "Marco Dagnino",
+      "role": "Assessore regionale all'Economia"
+    },
+    {
+      "name": "Nuccio Di Paola",
+      "role": "Deputato regionale (Movimento 5 Stelle)"
+    },
+    {
+      "name": "Cateno De Luca",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Dario Safina",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Ismael La Vardera",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Giuseppe Geraci",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Michele Segretario",
+      "role": "Presidente del dipartimento stanze del Movimento 5 Stelle"
+    },
+    {
+      "name": "Giuseppe Cambiano",
+      "role": "Deputato regionale (Movimento 5 Stelle)"
+    },
+    {
+      "name": "Ignazio Abbate",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Giorgio Di Pasquale",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Ignazio Daidone",
+      "role": "Presidente della Commissione bilancio"
+    },
+    {
+      "name": "Vetrano",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Luigi Genovese",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Bernardo Librizzi",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Erio Zappalà",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Salvatore Di Maura",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Elvira Amata",
+      "role": "Assessore regionale al Turismo"
+    },
+    {
+      "name": "Giusi Savarino",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Luca Sammartino",
+      "role": "Assessore regionale all'Agricoltura"
+    },
+    {
+      "name": "Nunzia Albano",
+      "role": "Assessore regionale alla Famiglia, alle Politiche sociali e al Lavoro"
+    },
+    {
+      "name": "Vincenzo Figuccia",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Luca Spada",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Francesco Paolo Scarpinato",
+      "role": "Assessore regionale ai Beni culturali e all'Identità siciliana"
+    },
+    {
+      "name": "Mario Giambona",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Giovanni Burtone",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Cristina Arestia",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Valentina Chinnici",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Sebastiano Giistro",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Luisa Lantieri",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Anthony Barbagallo",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Giuseppe Lupo",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Antonello Cracolici",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Rossana Cannata",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Marianna Caronia",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Gianfranco Miccichè",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Giuseppe Messina",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Vincenzo Fontana",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Concetta Damante",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Carmelo Pullara",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Roberto Di Mauro",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Pino Apprendi",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Angela Foti",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Giorgio Assenza",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Orazio Ragusa",
+      "role": "Deputato regionale"
+    },
+    {
+      "name": "Vincenzo Vinciullo",
+      "role": "Deputato regionale"
+    }
+  ]
+}
