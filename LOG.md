@@ -1,3 +1,14 @@
+# 2026-12-28
+
+## Worker `ars-iter-rss`: feed RSS dell'iter di un ddl
+
+- Il codice del Worker sta ora in `cloudflare/ars-iter-rss/`, sua unica sede; prova e pubblicazione in `DEPLOYMENT.md`.
+- Più schede sotto lo stesso numero: scartate quelle vuote (18/1251), fra i doppioni vale la prima con un iter (18/1176, 18/1187), per gli atti distinti risponde 409 con titoli e date (18/1145).
+- Il portale sostituisce il blocco «Attuale» a ogni cambio di stato: il feed unisce «Attuale» e «Storico» e tiene gli ultimi 10 passaggi, così quelli intermedi non si perdono.
+- Guid nuovi, da non cambiare più: data e testo ridotto a lettere e cifre, indipendenti da a capo e parole spezzate.
+- Cache di Cloudflare attiva per un'ora (`cache.enabled`), funziona anche su `workers.dev`.
+- Verificato su 38 ddl contro `ars-sicilia-pp-cli ddl iter`: ultimi passaggi uguali in tutti i 37 feed.
+
 # 2026-09-13
 
 ## Upload: i video nuovi passano prima dei `failed`
