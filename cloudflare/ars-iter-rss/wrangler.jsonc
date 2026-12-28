@@ -1,1 +1,8 @@
-{"name":"ars-iter-rss","main":"worker.ts","compatibility_date":"2025-12-01","workers_dev":true}
+{
+  "name": "ars-iter-rss",
+  "main": "worker.ts",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": true,
+  // Le risposte restano in cache secondo il loro Cache-Control: meno richieste al portale ARS.
+  "cache": { "enabled": true }
+}

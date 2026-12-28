@@ -1,12 +1,58 @@
-const months='gen feb mar apr mag giu lug ago set ott nov dic'.split(' ');
-const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-export default {async fetch(req:Request){
- const m=new URL(req.url).pathname.match(/^\/ddl\/([1-9]\d?)\/([1-9]\d{0,5})\/rss$/); if(!m)return new Response('Usa /ddl/18/579/rss',{status:404});
- const [,leg,num]=m, host='https://dati.ars.sicilia.it', link=host+'/icaro/default.jsp?'+new URLSearchParams({icaDB:'221',icaQuery:`(${leg}.LEGISL E ${num}.NUMDDL)`});
- try{
- const page=await fetch(link);const cookie=page.headers.getSetCookie().map(s=>s.split(';')[0]).join('; ');const shell=await page.text();const path=shell.match(/\.load\("(\/icaro\/doc221-1\.jsp\?icaQueryId=\d+&icaDocId=)"/);if(!path||!/if\(docId > 1\)/.test(shell))return new Response('Atto assente o non univoco',{status:404});
- const doc=await fetch(host+path[1]+'1',{headers:{Cookie:cookie}}); if(!doc.ok)throw Error();
- let heading='',label='',text='',found=false;const base='.colonna_2 > .blocchi_info'; await new HTMLRewriter().on(base,{element(){heading=''}}).on(base+' > .title > h3',{text(t){heading+=t.text}}).on(base+' > .testo_gestionale > p',{element(){label=''},text(t){if(heading.trim().toLowerCase()==='iter'&&label.trim()==='Attuale')text+=t.text}}).on(base+' > .testo_gestionale > p > strong',{text(t){label+=t.text;if(heading.trim().toLowerCase()==='iter'&&label.trim()==='Attuale')found=true}}).on(base+' > .testo_gestionale > p br',{element(){if(label.trim()==='Attuale')text+=' '}}).transform(doc).text(); if(!found)throw Error();
- const dates=[...text.matchAll(/\b(0[1-9]|[12]\d|3[01])\s+(gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)\s+(\d{4})\b/gi)];const items=dates.map((d,i)=>{const title=text.slice(d.index!+d[0].length,dates[i+1]?.index).replace(/\s+/g,' ').trim();const date=new Date(Date.UTC(+d[3],months.indexOf(d[2].toLowerCase()),+d[1]));return `<item><title>${esc(title)}</title><link>${esc(link)}</link><pubDate>${date.toUTCString()}</pubDate><guid isPermaLink="false">${esc([leg,num,date.toISOString(),title].join('|'))}</guid></item>`}).reverse();return new Response(`<rss version="2.0"><channel><title>ARS · DDL ${leg}/${num}</title><link>${esc(link)}</link><description>Iter attuale</description>${items.join('')}</channel></rss>`,{headers:{'Content-Type':'text/xml; charset=utf-8','Content-Disposition':'inline','Cache-Control':'public, max-age=300'}});
- }catch{return new Response('Impossibile leggere ITER dalla fonte ARS',{status:502})}
-}};
+// Feed RSS dell'iter di un disegno di legge ARS: /ddl/<legislatura>/<numero>/rss
+import { leggiScheda, scegliSchede, scriviFeed } from './iter.ts';
+
+const HOST = 'https://dati.ars.sicilia.it';
+/** Schede con lo stesso numero da guardare al massimo. */
+const MAX_SCHEDE = 5;
+const CACHE = 'public, max-age=3600';
+
+const ricerca = (query: string) =>
+  `${HOST}/icaro/default.jsp?${new URLSearchParams({ icaDB: '221', icaQuery: query })}`;
+
+const messaggio = (testo: string, status: number, cache = CACHE) =>
+  new Response(testo, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': cache } });
+
+async function scarica(url: string, init?: RequestInit): Promise<Response> {
+  const r = await fetch(url, init);
+  if (!r.ok) throw new Error(`il portale risponde ${r.status}`);
+  return r;
+}
+
+export default {
+  async fetch(req: Request): Promise<Response> {
+    const url = new URL(req.url);
+    const m = url.pathname.match(/^\/ddl\/([1-9]\d?)\/([1-9]\d{0,5})\/rss$/);
+    if (!m) return messaggio('Usa /ddl/<legislatura>/<numero>/rss, per esempio /ddl/18/579/rss', 404);
+    const [, leg, num] = m;
+    const ddl = `${leg}/${num}`;
+    let link = ricerca(`(${leg}.LEGISL E ${num}.NUMDDL)`);
+
+    try {
+      // La ricerca apre una sessione: le schede si leggono con i suoi cookie.
+      const elenco = await scarica(link);
+      const Cookie = elenco.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+      const html = await elenco.text();
+      const percorso = html.match(/\.load\("(\/icaro\/doc221-1\.jsp\?icaQueryId=\d+&icaDocId=)"/)?.[1];
+      const trovate = html.match(/if\(docId > (\d+)\)/)?.[1];
+      if (!percorso || !trovate) throw new Error('pagina di ricerca non riconosciuta');
+      if (trovate === '0') return messaggio(`Nessun ddl ${ddl} sul portale ARS`, 404);
+
+      const schede = [];
+      for (let i = 1; i <= Math.min(+trovate, MAX_SCHEDE); i++) {
+        schede.push(leggiScheda(await (await scarica(HOST + percorso + i, { headers: { Cookie } })).text()));
+      }
+      const scelte = scegliSchede(schede);
+      if (scelte.length > 1) {
+        const atti = scelte.map((s) => `- ${s.titolo} (presentato il ${s.presentato})`).join('\n');
+        return messaggio(`Sotto il numero ${ddl} il portale ARS tiene atti distinti, il feed non può sceglierne uno:\n${atti}`, 409);
+      }
+      // Con più schede la ricerca per numero apre un elenco: meglio il documento scelto.
+      if (schede.length > 1 && scelte[0].docno) link = ricerca(`docno(${scelte[0].docno})`);
+      return new Response(scriviFeed(ddl, scelte[0], link, url.origin + url.pathname), {
+        headers: { 'Content-Type': 'application/rss+xml; charset=utf-8', 'Content-Disposition': 'inline', 'Cache-Control': CACHE },
+      });
+    } catch (e) {
+      return messaggio(`Impossibile leggere l'iter dal portale ARS: ${(e as Error).message}`, 502, 'no-store');
+    }
+  },
+};
