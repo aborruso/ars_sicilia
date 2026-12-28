@@ -1,5 +1,12 @@
 # 2026-12-28
 
+## Ordini del giorno: numeri di ddl spezzati dall'OCR
+
+- I PDF degli ordini del giorno sono scansioni. Nella seduta 286 la pagina dice «(n. 1251)», ma il testo OCR è «125 1» e l'estrazione salvava 125.
+- `extract_odg_data.sh` ricuce le cifre dentro «(n. …)» prima di passare il testo al modello, se il risultato ha al massimo 4 cifre. Provato rieseguendo l'estrazione su 286 e 287.
+- Corretta la riga della 286 in `data/disegni_legge.jsonl`. Su 70 PDF controllati altri 5 hanno numeri spezzati, tutti fuori dalla sezione estratta: nessun altro dato sbagliato.
+- Resta scoperto il caso di una cifra letta per un'altra: servirebbe confrontare il titolo con la scheda ufficiale.
+
 ## Schede ddl: resoconto e feed dell'iter
 
 - In `/ddl/`, accanto a ogni seduta c'è il link al resoconto, quando esiste, e in basso «Segui l'iter (RSS)». Vale anche per le schede della ricerca (`cardHTML()` in `[page].astro`).
@@ -13,7 +20,7 @@
 - Il portale sostituisce il blocco «Attuale» a ogni cambio di stato: il feed unisce «Attuale» e «Storico» e tiene gli ultimi 10 passaggi, così quelli intermedi non si perdono.
 - Guid nuovi, da non cambiare più: data e testo ridotto a lettere e cifre, indipendenti da a capo e parole spezzate.
 - Il portale aggiorna l'iter in ritardo (18/1251 fermo al 4 dicembre, in Aula il 14 e il 15): il feed aggiunge le sedute con il ddl all'ordine del giorno, da `data/disegni_legge.jsonl`, solo se successive all'ultimo passaggio e se il ddl non è concluso.
-- Emerso qui: nell'ordine del giorno della seduta 286 il PDF riporta «n. 125 1» e l'estrazione ha registrato il ddl 125 invece del 1251. Da correggere.
+- Emerso qui: nell'ordine del giorno della seduta 286 il PDF riporta «n. 125 1» e l'estrazione ha registrato il ddl 125 invece del 1251. Corretto, vedi sopra.
 - Cache di Cloudflare attiva per un'ora (`cache.enabled`), funziona anche su `workers.dev`.
 - Verificato su 38 ddl contro `ars-sicilia-pp-cli ddl iter`: ultimi passaggi uguali in tutti i 37 feed.
 

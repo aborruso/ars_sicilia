@@ -59,7 +59,7 @@ La seconda fonte esiste perché il portale aggiorna l'iter in ritardo. Al 28 dic
 
 - Un passaggio compare solo quando gli uffici dell'ARS lo registrano, anche giorni dopo. La data della voce è quella del passaggio, non quella di pubblicazione.
 - Alla cache si aggiunge l'intervallo di lettura del proprio lettore di feed.
-- Gli ordini del giorno sono estratti da PDF: un numero letto male fa mancare la voce. È successo per il 18/1251 nella seduta 286 del 10 dicembre 2026.
+- Gli ordini del giorno sono estratti da PDF: un numero letto male fa mancare la voce. È successo per il 18/1251 nella seduta 286 del 10 dicembre 2026 («125 1»): da allora l'estrazione ricuce i numeri spezzati da uno spazio, ma non riconosce una cifra letta per un'altra.
 - Il Worker dipende dall'HTML del portale: se cambia, risponde 502 finché non si aggiorna `iter.ts`.
 
 ## File

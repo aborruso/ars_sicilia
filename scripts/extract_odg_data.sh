@@ -136,6 +136,10 @@ process_pdf() {
     text=$(markitdown "$pdf_url" 2>/dev/null) || { echo "  ERRORE: markitdown fallito" >&2; return 1; }
     if [[ -z "$text" ]]; then echo "  ERRORE: testo vuoto" >&2; return 1; fi
 
+    # I PDF sono scansioni e l'OCR può spezzare il numero del ddl: "(n. 125 1)" è il 1251.
+    # Ricuce le cifre solo se il risultato ha al massimo 4 cifre.
+    text=$(printf '%s' "$text" | perl -pe 's{(\(n\.\s*)(\d[\d ]*\d)(?=\s*[)/-])}{my ($p, $n) = ($1, $2); (my $u = $n) =~ s/ //g; $p . (length($u) <= 4 ? $u : $n)}ge')
+
     # Estrai dati con llm, con retry e backoff sui rate limit (free tier ~10 RPM, 429)
     local json_output="" attempt
     for attempt in 1 2 3; do
