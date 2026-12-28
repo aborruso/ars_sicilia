@@ -1,0 +1,12 @@
+const months='gen feb mar apr mag giu lug ago set ott nov dic'.split(' ');
+const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+export default {async fetch(req:Request){
+ const m=new URL(req.url).pathname.match(/^\/ddl\/([1-9]\d?)\/([1-9]\d{0,5})\/rss$/); if(!m)return new Response('Usa /ddl/18/579/rss',{status:404});
+ const [,leg,num]=m, host='https://dati.ars.sicilia.it', link=host+'/icaro/default.jsp?'+new URLSearchParams({icaDB:'221',icaQuery:`(${leg}.LEGISL E ${num}.NUMDDL)`});
+ try{
+ const page=await fetch(link);const cookie=page.headers.getSetCookie().map(s=>s.split(';')[0]).join('; ');const shell=await page.text();const path=shell.match(/\.load\("(\/icaro\/doc221-1\.jsp\?icaQueryId=\d+&icaDocId=)"/);if(!path||!/if\(docId > 1\)/.test(shell))return new Response('Atto assente o non univoco',{status:404});
+ const doc=await fetch(host+path[1]+'1',{headers:{Cookie:cookie}}); if(!doc.ok)throw Error();
+ let heading='',label='',text='',found=false;const base='.colonna_2 > .blocchi_info'; await new HTMLRewriter().on(base,{element(){heading=''}}).on(base+' > .title > h3',{text(t){heading+=t.text}}).on(base+' > .testo_gestionale > p',{element(){label=''},text(t){if(heading.trim().toLowerCase()==='iter'&&label.trim()==='Attuale')text+=t.text}}).on(base+' > .testo_gestionale > p > strong',{text(t){label+=t.text;if(heading.trim().toLowerCase()==='iter'&&label.trim()==='Attuale')found=true}}).on(base+' > .testo_gestionale > p br',{element(){if(label.trim()==='Attuale')text+=' '}}).transform(doc).text(); if(!found)throw Error();
+ const dates=[...text.matchAll(/\b(0[1-9]|[12]\d|3[01])\s+(gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)\s+(\d{4})\b/gi)];const items=dates.map((d,i)=>{const title=text.slice(d.index!+d[0].length,dates[i+1]?.index).replace(/\s+/g,' ').trim();const date=new Date(Date.UTC(+d[3],months.indexOf(d[2].toLowerCase()),+d[1]));return `<item><title>${esc(title)}</title><link>${esc(link)}</link><pubDate>${date.toUTCString()}</pubDate><guid isPermaLink="false">${esc([leg,num,date.toISOString(),title].join('|'))}</guid></item>`}).reverse();return new Response(`<rss version="2.0"><channel><title>ARS · DDL ${leg}/${num}</title><link>${esc(link)}</link><description>Iter attuale</description>${items.join('')}</channel></rss>`,{headers:{'Content-Type':'text/xml; charset=utf-8','Content-Disposition':'inline','Cache-Control':'public, max-age=300'}});
+ }catch{return new Response('Impossibile leggere ITER dalla fonte ARS',{status:502})}
+}};
