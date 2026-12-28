@@ -11,4 +11,4 @@ Feed RSS live dell'iter di un ddl ARS. Come provarlo e pubblicarlo: `cloudflare/
 - [ ] `data/disegni_legge.jsonl`, seduta 286: ddl 125 al posto di 1251 («n. 125 1» nel PDF)
 - [ ] Validatore di feed del W3C: sospeso al 2026-12-28 per un incidente di sicurezza, da riprovare
 - [ ] Da decidere: indirizzo per scegliere fra atti distinti con lo stesso numero (18/1145)
-- [ ] Da decidere: link «Segui l'iter» nelle schede ddl del sito, in `DDLCard.astro` e in `cardHTML()` di `src/pages/ddl/[page].astro`
+- [x] Link «Segui l'iter» e resoconto nelle schede ddl del sito (2026-12-28)

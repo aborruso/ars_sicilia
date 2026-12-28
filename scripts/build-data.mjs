@@ -208,6 +208,13 @@ const categories = Array.from(categoryCount.entries())
 console.log('📜 Generating DDL list...');
 const ddlMap = new Map();
 
+// Feed RSS dell'iter (cloudflare/ars-iter-rss): vuole la legislatura in cifre,
+// che sta nell'URL della scheda: (18.LEGISL E 1251.NUMDDL)
+function feedIter(urlDisegno) {
+  const m = decodeURIComponent(urlDisegno || '').match(/\((\d+)\.LEGISL\W+E\W+(\d+)\.NUMDDL\)/);
+  return m ? `https://ars-iter-rss.andy-pr.workers.dev/ddl/${m[1]}/${m[2]}/rss` : null;
+}
+
 sedute.forEach(seduta => {
   seduta.disegniLegge.forEach(ddl => {
     const key = `${ddl.numero}-${ddl.legislatura}`;
@@ -218,6 +225,7 @@ sedute.forEach(seduta => {
         legislatura: ddl.legislatura,
         titolo: ddl.titolo,
         urlDisegno: ddl.urlDisegno,
+        feedIter: feedIter(ddl.urlDisegno),
         sedute: [],
       });
     }
@@ -231,6 +239,7 @@ sedute.forEach(seduta => {
         dataSeduta: seduta.dataSeduta,
         slug: seduta.slug,
         yearMonthDay: seduta.yearMonthDay,
+        resocontoUrl: seduta.resocontoStenograficoUrl || seduta.resocontoProvvisorioUrl,
       });
     }
   });

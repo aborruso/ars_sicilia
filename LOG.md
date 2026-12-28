@@ -1,5 +1,11 @@
 # 2026-12-28
 
+## Schede ddl: resoconto e feed dell'iter
+
+- In `/ddl/`, accanto a ogni seduta c'è il link al resoconto, quando esiste, e in basso «Segui l'iter (RSS)». Vale anche per le schede della ricerca (`cardHTML()` in `[page].astro`).
+- «Sedute in cui è stato discusso» diventa «Sedute con il ddl all'ordine del giorno»: il dato viene da lì.
+- L'etichetta è solo «Resoconto»: per sedute come la 219 e la 236 i dati dicono ancora provvisorio, ma sul portale c'è già il definitivo.
+
 ## Worker `ars-iter-rss`: feed RSS dell'iter di un ddl
 
 - Il codice del Worker sta ora in `cloudflare/ars-iter-rss/`, sua unica sede; documentazione nel `README.md` della cartella.

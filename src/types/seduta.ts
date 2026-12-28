@@ -72,11 +72,13 @@ export interface DDL {
   legislatura: string;
   titolo: string;
   urlDisegno: string;
+  feedIter: string | null;
   sedute: DDLSeduta[];
 }
 
 export interface DDLSeduta {
   numero: number;
+  resocontoUrl: string | null;
   dataSeduta: string;
   slug: string;
   yearMonthDay: {
