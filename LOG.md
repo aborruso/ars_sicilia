@@ -1,5 +1,9 @@
 # 2026-12-28
 
+## Digest della seduta 288: due voti finali, non uno
+
+- Corretti a mano i digest dei video delle 04:45 e delle 08:17 del 20 dicembre, controllando le trascrizioni. I voti finali sono due, entrambi 34 favorevoli, 0 contrari e 3 astenuti: prima il ddl 1251 (legge di stabilità, `G-SQLuYu2sQ` a 3:23:00), poi il 1250 (bilancio, `ldEsTIqfUMQ` a 1:52). Il digest del secondo chiamava legge di stabilità il 1250.
+
 ## Resoconti definitivi al posto dei provvisori
 
 - Il definitivo esce mesi dopo la seduta, ma il crawler riscriveva solo le sedute degli ultimi 14 giorni: le altre le leggeva ogni notte e le saltava senza salvare niente.
