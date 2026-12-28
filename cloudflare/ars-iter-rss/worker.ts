@@ -48,8 +48,9 @@ export default {
       }
       // Con più schede la ricerca per numero apre un elenco: meglio il documento scelto.
       if (schede.length > 1 && scelte[0].docno) link = ricerca(`docno(${scelte[0].docno})`);
+      // text/xml, non application/rss+xml: così il browser lo mostra invece di scaricarlo.
       return new Response(scriviFeed(ddl, scelte[0], link, url.origin + url.pathname), {
-        headers: { 'Content-Type': 'application/rss+xml; charset=utf-8', 'Content-Disposition': 'inline', 'Cache-Control': CACHE },
+        headers: { 'Content-Type': 'text/xml; charset=utf-8', 'Content-Disposition': 'inline', 'Cache-Control': CACHE },
       });
     } catch (e) {
       return messaggio(`Impossibile leggere l'iter dal portale ARS: ${(e as Error).message}`, 502, 'no-store');
