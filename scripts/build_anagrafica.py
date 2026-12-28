@@ -213,6 +213,46 @@ def remove_seduta_from_anagrafica(file_path: str, numero_seduta: str) -> bool:
         return False
 
 
+def update_resoconto_urls(file_path: str, seduta_info: dict) -> bool:
+    """
+    Aggiorna solo i link al resoconto di una seduta già in anagrafica.
+
+    Il definitivo sostituisce il provvisorio mesi dopo, quando la seduta non è
+    più fra quelle recenti che vengono riscritte per intero.
+
+    Args:
+        file_path: Path al file CSV
+        seduta_info: Dict con info seduta (da scraper)
+
+    Returns:
+        True se almeno una riga è cambiata
+    """
+    fields = ('resoconto_url', 'resoconto_provvisorio_url', 'resoconto_stenografico_url')
+    new_values = {k: seduta_info.get(k) or '' for k in fields}
+    # Resoconto non trovato nella pagina: non cancellare un link già raccolto
+    if not new_values['resoconto_url']:
+        return False
+
+    with open(file_path, 'r', newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames
+        rows = list(reader)
+
+    changed = False
+    for row in rows:
+        if row['numero_seduta'] == seduta_info['numero_seduta'] and any(row[k] != v for k, v in new_values.items()):
+            row.update(new_values)
+            changed = True
+
+    if changed:
+        with open(file_path, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    return changed
+
+
 def save_seduta_to_anagrafica(file_path: str, seduta_info: dict, existing_youtube_ids: dict = None) -> int:
     """
     Salva seduta in anagrafica CSV preservando youtube_id esistenti.
@@ -356,6 +396,8 @@ def crawl_nuove_sedute(config: dict, sedute_processate: Set[str], seduta_video_c
 
                 # Se count video è uguale e NON è recente, skip
                 if video_count_new == video_count_old and not is_recent:
+                    if update_resoconto_urls(anagrafica_file, seduta_info):
+                        print(f"  ↻ Seduta {numero_seduta}: link al resoconto aggiornato")
                     print(f"  ⊙ Seduta {numero_seduta} già in anagrafica ({video_count_old} video), skip")
                     stats['sedute_skip'] += 1
                     current_url = scraper.get_next_seduta_url(html, numero_seduta, go_forward=True)

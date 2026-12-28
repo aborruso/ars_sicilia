@@ -40,10 +40,10 @@ function generateExportText(): string {
     `Pagina seduta ARS: ${seduta.urlPagina}`,
     seduta.odgUrl ? `Ordine del giorno (PDF): ${seduta.odgUrl}` : 'Ordine del giorno (PDF): ⚠️ Non disponibile',
     seduta.resocontoStenograficoUrl
-      ? `Resoconto stenografico (PDF): ${seduta.resocontoStenograficoUrl}`
+      ? `Resoconto stenografico: ${seduta.resocontoStenograficoUrl}`
       : seduta.resocontoProvvisorioUrl
-        ? `Resoconto provvisorio (PDF): ${seduta.resocontoProvvisorioUrl}`
-        : 'Resoconto (PDF): ⚠️ Non disponibile',
+        ? `Resoconto provvisorio: ${seduta.resocontoProvvisorioUrl}`
+        : 'Resoconto: ⚠️ Non disponibile',
     seduta.allegatoUrl ? `Allegato (PDF): ${seduta.allegatoUrl}` : 'Allegato (PDF): ⚠️ Non disponibile',
   ];
 

@@ -1,5 +1,12 @@
 # 2026-12-28
 
+## Resoconti definitivi al posto dei provvisori
+
+- Il definitivo esce mesi dopo la seduta, ma il crawler riscriveva solo le sedute degli ultimi 14 giorni: le altre le leggeva ogni notte e le saltava senza salvare niente.
+- `update_resoconto_urls` in `build_anagrafica.py` aggiorna, prima di saltarle, le sole colonne dei resoconti. Se nella pagina il resoconto non si trova, il link già raccolto resta.
+- Corrette 27 sedute: 19 con il definitivo già uscito, 8 con il vecchio PDF al posto della scheda ufficiale. Le altre colonne non cambiano, tranne gli id video delle sedute recenti (287 e 288), che il crawler rinfresca sempre.
+- Tolto «(PDF)» dalle etichette: il link porta alla scheda dell'ARS.
+
 ## Ordini del giorno: numeri di ddl spezzati dall'OCR
 
 - I PDF degli ordini del giorno sono scansioni. Nella seduta 286 la pagina dice «(n. 1251)», ma il testo OCR è «125 1» e l'estrazione salvava 125.
