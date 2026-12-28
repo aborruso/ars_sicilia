@@ -97,6 +97,8 @@ Abbonati al feed per ricevere aggiornamenti automatici:
 
 Il feed ufficiale include solo video con digest generato e non vuoto.
 
+Si può seguire anche l'iter di un singolo disegno di legge, con `https://ars-iter-rss.andy-pr.workers.dev/ddl/<legislatura>/<numero>/rss`: vedi [cloudflare/ars-iter-rss](cloudflare/ars-iter-rss/README.md).
+
 ---
 
 ## 💻 Setup Sviluppo Locale

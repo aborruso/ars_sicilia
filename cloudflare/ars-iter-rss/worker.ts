@@ -1,7 +1,9 @@
 // Feed RSS dell'iter di un disegno di legge ARS: /ddl/<legislatura>/<numero>/rss
-import { leggiScheda, scegliSchede, scriviFeed } from './iter.ts';
+import { aggiungiOdg, leggiScheda, scegliSchede, scriviFeed } from './iter.ts';
 
 const HOST = 'https://dati.ars.sicilia.it';
+/** Ddl negli ordini del giorno d'Aula, estratti ogni notte da questo repo. */
+const ODG = 'https://raw.githubusercontent.com/aborruso/ars_sicilia/main/data/disegni_legge.jsonl';
 /** Schede con lo stesso numero da guardare al massimo. */
 const MAX_SCHEDE = 5;
 const CACHE = 'public, max-age=3600';
@@ -14,7 +16,7 @@ const messaggio = (testo: string, status: number, cache = CACHE) =>
 
 async function scarica(url: string, init?: RequestInit): Promise<Response> {
   const r = await fetch(url, init);
-  if (!r.ok) throw new Error(`il portale risponde ${r.status}`);
+  if (!r.ok) throw new Error(`${new URL(url).host} risponde ${r.status}`);
   return r;
 }
 
@@ -48,6 +50,12 @@ export default {
       }
       // Con più schede la ricerca per numero apre un elenco: meglio il documento scelto.
       if (schede.length > 1 && scelte[0].docno) link = ricerca(`docno(${scelte[0].docno})`);
+      // Senza ordini del giorno il feed resta valido: contiene l'iter del portale.
+      try {
+        scelte[0].passaggi = aggiungiOdg(scelte[0].passaggi, await (await scarica(ODG)).text(), leg, num);
+      } catch (e) {
+        console.error('ordini del giorno non letti:', (e as Error).message);
+      }
       // text/xml, non application/rss+xml: così il browser lo mostra invece di scaricarlo.
       return new Response(scriviFeed(ddl, scelte[0], link, url.origin + url.pathname), {
         headers: { 'Content-Type': 'text/xml; charset=utf-8', 'Content-Disposition': 'inline', 'Cache-Control': CACHE },

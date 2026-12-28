@@ -7,7 +7,7 @@ export const MAX_PASSAGGI = 10;
 const MESI = 'gen feb mar apr mag giu lug ago set ott nov dic'.split(' ');
 const RE_DATA = new RegExp(`\\b(0[1-9]|[12]\\d|3[01])\\s+(${MESI.join('|')})\\s+(\\d{4})\\b`, 'gi');
 
-export type Passaggio = { data: Date; testo: string; chiave: string };
+export type Passaggio = { data: Date; testo: string; chiave: string; link?: string };
 export type Scheda = { titolo: string; presentato: string; docno: string; passaggi: Passaggio[] };
 
 const ENTITA: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -73,12 +73,42 @@ export function scegliSchede(schede: Scheda[]): Scheda[] {
   return [vere.find((s) => s.passaggi.length) ?? vere[0]];
 }
 
+const SITO = 'https://aborruso.github.io/ars_sicilia';
+
+/**
+ * Aggiunge le sedute d'Aula con il ddl all'ordine del giorno, lette da
+ * data/disegni_legge.jsonl. Solo quelle dopo l'ultimo passaggio del portale, che
+ * aggiorna l'iter in ritardo: quando si mette in pari, queste voci escono da sole.
+ */
+export function aggiungiOdg(passaggi: Passaggio[], jsonl: string, leg: string, num: string): Passaggio[] {
+  // Un ddl concluso può restare per mesi all'ordine del giorno (18/1030): non è una novità.
+  if (passaggi.some((p) => normalizza(p.testo) === 'concluso')) return passaggi;
+  const ultimo = +(passaggi.at(-1)?.data ?? 0);
+  const sedute = new Map<string, Passaggio>();
+  for (const riga of jsonl.split('\n')) {
+    if (!riga.trim()) continue;
+    const { numero_disegno, pdf_url } = JSON.parse(riga);
+    const m = String(pdf_url).match(/ODG_(\d+)_(\d{4})_(\d{2})_(\d{2})_(\d+)_/);
+    if (!m || String(numero_disegno) !== num || m[1] !== leg) continue;
+    const [, , a, me, g, seduta] = m;
+    const data = new Date(Date.UTC(+a, +me - 1, +g));
+    if (+data <= ultimo) continue;
+    sedute.set(seduta, {
+      data,
+      testo: `All'ordine del giorno dell'Aula, seduta n. ${seduta} (non indica se è stato discusso o votato)`,
+      chiave: `${a}-${me}-${g}|odg${seduta}`,
+      link: `${SITO}/sedute/${a}/${me}/${g}/seduta-${seduta}`,
+    });
+  }
+  return [...passaggi, ...[...sedute.values()].sort((x, y) => +x.data - +y.data)];
+}
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function scriviFeed(ddl: string, scheda: Scheda, link: string, self: string): string {
   const voci = scheda.passaggi.slice(-MAX_PASSAGGI).reverse().map((p) => `    <item>
       <title>${esc(p.testo)}</title>
-      <link>${esc(link)}</link>
+      <link>${esc(p.link ?? link)}</link>
       <pubDate>${p.data.toUTCString()}</pubDate>
       <guid isPermaLink="false">${esc(`${ddl}|${p.chiave}`)}</guid>
     </item>

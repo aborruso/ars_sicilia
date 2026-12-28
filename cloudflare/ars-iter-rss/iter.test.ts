@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { leggiScheda, scegliSchede, scriviFeed, MAX_PASSAGGI } from './iter.ts';
+import { aggiungiOdg, leggiScheda, scegliSchede, scriviFeed, MAX_PASSAGGI } from './iter.ts';
 
 const pagina = (n: string) => readFileSync(new URL(`./fixtures/${n}.html`, import.meta.url), 'utf8');
 const scheda = (n: string) => leggiScheda(pagina(n));
@@ -43,4 +43,17 @@ test('iter vuoto: feed valido senza voci; iter illeggibile: errore', () => {
   assert.equal(scheda('18_1251_1').passaggi.length, 0);
   assert.throws(() => leggiScheda('<html></html>'), /blocco Iter assente/);
   assert.throws(() => leggiScheda(pagina('18_1145_2').replace('11 giu 2026', '11/06/2026')), /senza date/);
+});
+
+test('ordini del giorno: solo dopo l’ultimo passaggio del portale, una voce per seduta', () => {
+  const riga = (n: string, coda: string) => JSON.stringify({ numero_disegno: n, pdf_url: `https://x/ODG_18_${coda}.pdf` });
+  const jsonl = [riga('1251', '2026_12_15_288_A'), riga('1251', '2026_12_14_287_P'), riga('1251', '2026_12_14_287_A'),
+    riga('1251', '2026_12_04_285_P'), riga('125', '2026_12_16_289_P'), ''].join('\n');
+  const s = scheda('18_1251_2');
+  const nuovi = aggiungiOdg(s.passaggi, jsonl, '18', '1251').slice(s.passaggi.length);
+  assert.deepEqual(nuovi.map((p) => p.chiave), ['2026-12-14|odg287', '2026-12-15|odg288']);
+  assert.match(scriviFeed('18/1251', { ...s, passaggi: nuovi }, 'x', 'x'), /sedute\/2026\/12\/14\/seduta-287/);
+  const concluso = scheda('18_1200_1').passaggi;
+  assert.equal(aggiungiOdg(concluso, riga('1200', '2026_12_15_288_A'), '18', '1200').length, concluso.length);
+  assert.equal(aggiungiOdg(s.passaggi, jsonl, '17', '1251').length, s.passaggi.length);
 });
