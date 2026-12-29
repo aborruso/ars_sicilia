@@ -14,7 +14,7 @@ Questo sito rende più accessibili e ricercabili i contenuti pubblicati dall'Ass
 - **Archivio video organizzato:** Tutti i video delle sedute con thumbnails, durata e link diretti a YouTube
 - **Documenti ufficiali:** Link diretti agli ordini del giorno, resoconti stenografici e disegni di legge discussi
 - **Ricerca per categorie:** Filtra i video per temi (bilancio, sanità, ambiente, ecc.)
-- **Ricerca nelle trascrizioni:** [Cerca un argomento](/ars_sicilia/ricerca/) e arrivi al punto del video in cui se ne parla. È una versione di prova, basata su un abbonamento gratuito con un numero limitato di ricerche al mese
+- **Ricerca nelle trascrizioni:** [Cerca un argomento](/ars_sicilia/ricerca/) e arrivi al punto del video in cui se ne parla. È una dimostrazione di quello che si potrebbe fare con questi testi, con un numero limitato di ricerche al mese
 - **Feed RSS:** [Due feed](/ars_sicilia/feed/) per seguire le nuove sedute o l'iter di un singolo disegno di legge
 - **Uno strumento per fare domande agli archivi dell'ARS:** [`ars-sicilia`](/ars_sicilia/strumenti/), una CLI libera da usare con un assistente AI, che cerca nei dodici archivi dell'Assemblea (leggi, disegni di legge, interrogazioni, mozioni, resoconti e altri) e riporta le risposte con il link alla fonte
 - **Accessibilità:** Interfaccia progettata per essere accessibile e navigabile da tastiera

@@ -13,7 +13,7 @@
 
 - `llms.txt` rimandava a `/data/...`, che sul sito risponde 404, a un video inesistente e a uno schema dei digest non reale: riscritto con gli indirizzi raw di GitHub, tutti verificati.
 - Pagina Info: ricerca, feed, CLI, dati aperti, data di inizio dell'archivio, come segnalare un errore. Nei crediti Gemini 2.5 Flash al posto di Claude AI.
-- Pagina Cerca: avviso che è una versione di prova su abbonamento gratuito, circa 1.000 ricerche al mese. [Limiti di Cloudflare AI Search](https://developers.cloudflare.com/ai-search/platform/limits-pricing/), piano Free, letti il 2026-12-29: 1.000 query semantiche e 1.000 full-text al mese; una ricerca di più parole ne usa una per tipo.
+- Pagina Cerca: avviso che è una dimostrazione, in vista di una versione successiva del progetto che lavori anche su norme, ordini del giorno e resoconti; abbonamento gratuito, circa 1.000 ricerche al mese. [Limiti di Cloudflare AI Search](https://developers.cloudflare.com/ai-search/platform/limits-pricing/), piano Free, letti il 2026-12-29: 1.000 query semantiche e 1.000 full-text al mese; una ricerca di più parole ne usa una per tipo.
 - Rimandi a Cerca, Strumenti e Feed dalla home; a Strumenti dalla pagina Cerca e dal piè di pagina. README allineato.
 
 # 2026-12-28

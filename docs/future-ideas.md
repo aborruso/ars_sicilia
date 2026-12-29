@@ -59,3 +59,7 @@ Valutazione:
 - `build-data.mjs` aggrega i record per `numero_disegno` tenendo **un solo titolo**.
 - Ma lo stesso numero può avere titoli diversi (es. 1030 = "Legge di stabilità" nelle sedute 219/220, ma "stralci" sanità/personale/lavoro nelle 237/238): gli altri titoli vanno persi e non sono ricercabili.
 - Valutare: conservare tutti i titoli/varianti per numero, o aggregare per `(numero, titolo)`.
+
+## Ricerca su tutti i testi, non solo sulle trascrizioni
+
+La pagina Cerca è una dimostrazione (2026-12-29): indicizza solo le trascrizioni automatiche dei video d'Aula. Per una versione successiva del progetto: lavorare anche su norme, ordini del giorno e resoconti. Da considerare i limiti del piano gratuito di Cloudflare AI Search: 1.000 ricerche per significato e 5 milioni di token indicizzati al mese; il solo archivio delle trascrizioni ne vale circa 2,5-3 milioni (stima).
