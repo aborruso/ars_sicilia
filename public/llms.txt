@@ -8,7 +8,7 @@ I dati stanno nel repository GitHub, non su questo sito: gli indirizzi qui sotto
 
 - [Sedute](https://aborruso.github.io/ars_sicilia/sedute/1/): elenco delle sedute con video e documenti
 - [Disegni di legge](https://aborruso.github.io/ars_sicilia/ddl/1/): quelli messi all'ordine del giorno dell'Aula
-- [Cerca](https://aborruso.github.io/ars_sicilia/ricerca/): ricerca per significato nelle trascrizioni, con il link al punto del video. Versione di prova con limiti d'uso: per analisi estese usare le trascrizioni
+- [Cerca](https://aborruso.github.io/ars_sicilia/ricerca/): ricerca per significato nelle trascrizioni, con il link al punto del video. Versione di prova, circa 1.000 ricerche al mese in tutto: per analisi estese usare le trascrizioni
 - [Strumenti](https://aborruso.github.io/ars_sicilia/strumenti/): la CLI `ars-sicilia`
 - [Feed RSS](https://aborruso.github.io/ars_sicilia/feed/): nuove sedute e iter di un singolo disegno di legge
 
