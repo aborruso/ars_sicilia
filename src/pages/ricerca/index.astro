@@ -40,6 +40,9 @@ const videoMap = Object.fromEntries(
       L'indice copre <strong>tutte le sedute con trascrizione disponibile</strong> e si aggiorna ogni notte.
       Non è un assistente che risponde alle domande: recupera i passaggi, non li interpreta.
     </p>
+    <p class="mt-3 p-3 text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg">
+      <strong>È una versione di prova.</strong> Si basa su un abbonamento gratuito, che non regge l'uso di molte persone insieme: se la ricerca non risponde, riprova più tardi o il giorno dopo.
+    </p>
   </div>
 
   <form id="trs-form" class="mb-8">
@@ -88,6 +91,10 @@ const videoMap = Object.fromEntries(
     </div>
   )}
   <div id="trs-results" class="space-y-6"></div>
+
+  <p class="mt-8 p-4 text-sm text-warm-700 bg-white border border-warm-200 rounded-lg">
+    Qui si cerca in quello che è stato detto in Aula dal 10 dicembre 2025. Per leggi, interrogazioni, mozioni e atti più vecchi c'è <a href="/ars_sicilia/strumenti/" class="text-navy-800 font-semibold underline underline-offset-2 hover:text-amber-600">lo strumento per fare domande agli archivi dell'ARS</a>.
+  </p>
 
   <p class="text-xs text-warm-500 mt-8">
     Powered by <a href="https://developers.cloudflare.com/ai-search/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Cloudflare AI Search</a>

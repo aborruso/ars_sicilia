@@ -1,117 +1,40 @@
-# ARS Sicilia - Archivio Consultabile Sedute Assemblea Regionale Siciliana
+# ARS Sicilia
 
-> **Piattaforma civic tech per accedere a trascrizioni, digest AI e disegni di legge discussi in aula dell'Assemblea Regionale Siciliana**
+> Archivio consultabile delle sedute d'Aula dell'Assemblea Regionale Siciliana (ARS), dalla seduta 219 del 10 dicembre 2025: video, trascrizioni, sintesi automatiche e disegni di legge all'ordine del giorno. Progetto civico non ufficiale.
 
-Fonte dati: Assemblea Regionale Siciliana dal 10 dicembre 2025
+I dati stanno nel repository GitHub, non su questo sito: gli indirizzi qui sotto sono quelli da usare. Trascrizioni e sintesi sono automatiche e possono contenere errori: per citare un fatto, controllare il video o il resoconto ufficiale.
 
-## Dataset Pubblici
+## Pagine
 
-I seguenti dataset sono disponibili in formato aperto e machine-readable:
+- [Sedute](https://aborruso.github.io/ars_sicilia/sedute/1/): elenco delle sedute con video e documenti
+- [Disegni di legge](https://aborruso.github.io/ars_sicilia/ddl/1/): quelli messi all'ordine del giorno dell'Aula
+- [Cerca](https://aborruso.github.io/ars_sicilia/ricerca/): ricerca per significato nelle trascrizioni, con il link al punto del video. Versione di prova con limiti d'uso: per analisi estese usare le trascrizioni
+- [Strumenti](https://aborruso.github.io/ars_sicilia/strumenti/): la CLI `ars-sicilia`
+- [Feed RSS](https://aborruso.github.io/ars_sicilia/feed/): nuove sedute e iter di un singolo disegno di legge
 
-- `/data/anagrafica_video.csv` - Metadati completi sedute (35+ record con data, durata, YouTube ID, PDF OdG)
-- `/data/disegni_legge.jsonl` - Disegni di legge estratti dai PDF ordini del giorno (formato JSONL)
-- `/data/digest/` - Digest AI automatici per ogni video (formato JSON con schema strutturato)
-- `/data/trascrizioni/` - Trascrizioni testo grezze e formato SRT con timestamp
+## Dati
 
-## Accedere alle Risorse
+- [anagrafica_video.csv](https://raw.githubusercontent.com/aborruso/ars_sicilia/main/data/anagrafica_video.csv): una riga per video. Colonne principali: `numero_seduta`, `data_seduta`, `ora_video`, `data_video`, `youtube_id`, `duration_minutes`, `odg_url`, `resoconto_url`, `url_pagina`. Una seduta può avere più video
+- [disegni_legge.jsonl](https://raw.githubusercontent.com/aborruso/ars_sicilia/main/data/disegni_legge.jsonl): un oggetto per ogni disegno di legge in ogni ordine del giorno. Campi: `titolo_disegno`, `numero_disegno`, `legislatura` (numero romano), `data_ora`, `pdf_url`, `url_disegno`
 
-### 1. Metadati Sedute e Video
+Per ogni video, con il suo `youtube_id`:
 
-**URL**: `/data/anagrafica_video.csv`
+- Sintesi: `https://raw.githubusercontent.com/aborruso/ars_sicilia/main/data/digest/{youtube_id}.json`, con i campi `digest` (testo Markdown), `categories` (elenco) e `people` (elenco di `name` e `role`). Esempio: [G-SQLuYu2sQ](https://raw.githubusercontent.com/aborruso/ars_sicilia/main/data/digest/G-SQLuYu2sQ.json)
+- Trascrizione: `https://raw.githubusercontent.com/aborruso/ars_sicilia/main/data/trascrizioni/{youtube_id}.it.txt`. Esempio: [G-SQLuYu2sQ](https://raw.githubusercontent.com/aborruso/ars_sicilia/main/data/trascrizioni/G-SQLuYu2sQ.it.txt)
+- Trascrizione con i tempi: stesso indirizzo, estensione `.it.srt`
 
-**Descrizione**: CSV con tutti i metadati sedute inclusi:
-- `numero_seduta` - Numero identificativo seduta
-- `data_seduta` - Data della seduta (YYYY-MM-DD)
-- `youtube_id` - ID video su YouTube (se disponibile)
-- `odg_url` - Link PDF Ordine del Giorno
-- `resoconto_stenografico_url` - Link Resoconto Stenografico
-- `duration_minutes` - Durata video in minuti
+Non tutti i video hanno trascrizione e sintesi. Un disegno di legge si collega alla seduta con la data in `data_ora`, che corrisponde a `data_seduta`.
 
-### 2. Disegni di Legge Discussi
+## Feed
 
-**URL**: `/data/disegni_legge.jsonl`
+- Nuovi video con sintesi: https://aborruso.github.io/ars_sicilia/rss.xml
+- Iter di un disegno di legge: `https://ars-iter-rss.andy-pr.workers.dev/ddl/{legislatura}/{numero}/rss`, con la legislatura in cifre. Esempio: https://ars-iter-rss.andy-pr.workers.dev/ddl/18/1251/rss
 
-**Descrizione**: Formato JSONL (una riga JSON per disegno) con:
-- `titolo_disegno` - Titolo completo
-- `numero_disegno` - Numero DDL (es. 123)
-- `legislatura` - Numero romano (es. XVIII)
-- `data_ora` - Data e ora seduta (ISO 8601)
-- `pdf_url` - URL PDF sorgente OdG
-- `url_disegno` - URL ricerca ICARO (banca dati ARS)
+## Atti dell'ARS non presenti in questo sito
 
-### 3. Trascrizioni Video
+Leggi, interrogazioni, mozioni, resoconti, lavori delle commissioni e sedute precedenti si interrogano con la CLI `ars-sicilia`, che legge gli archivi pubblici dell'Assemblea. [Istruzioni e skill per assistenti AI](https://github.com/mvanhorn/printing-press-library/tree/main/library/other/ars-sicilia).
 
-**URL Base**: `/data/trascrizioni/`
+## Codice e segnalazioni
 
-**Formati disponibili**:
-- `{youtube_id}.it.txt` - Trascrizione in formato testo grezzo
-- `{youtube_id}.it.srt` - Trascrizione formato SRT con timestamp
-
-**Esempio**: Per il video `GpBg5U7H4Uw`:
-- Testo: `https://aborruso.github.io/ars_sicilia/data/trascrizioni/GpBg5U7H4Uw.it.txt`
-- SRT: `https://aborruso.github.io/ars_sicilia/data/trascrizioni/GpBg5U7H4Uw.it.srt`
-
-### 4. Digest AI Automatici
-
-**URL Base**: `/data/digest/`
-
-**Formato**: JSON con schema strutturato
-
-**Contenuto**: Sintesi AI generata da trascrizioni, incluso:
-- Sommario seduta
-- Argomenti discussi (categorizzati)
-- Disegni legge affrontati
-- Decisioni principali
-
-**Esempio**: `https://aborruso.github.io/ars_sicilia/data/digest/GpBg5U7H4Uw.json`
-
-### 5. Feed RSS
-
-**URL**: `/rss.xml`
-
-**Descrizione**: Feed RSS 2.0 con ultimi 20 video caricati. Contenente:
-- Titolo seduta
-- Data pubblicazione
-- Link video YouTube
-- Descrizione
-
-## Come Usare i Dati con LLM
-
-### Scenario 1: Cercare sedute su un argomento
-1. Scarica `/data/anagrafica_video.csv`
-2. Filtra per data o keywords nei metadati
-3. Recupera `youtube_id` dal record
-4. Accedi a trascrizione: `/data/trascrizioni/{youtube_id}.it.txt`
-
-### Scenario 2: Analizzare discussione di un disegno legge
-1. Scarica `/data/disegni_legge.jsonl`
-2. Filtra per `numero_disegno` o `titolo_disegno`
-3. Estrai `data_ora` e `youtube_id`
-4. Combina con trascrizione per context completo
-
-### Scenario 3: Ottenere digest di una seduta
-1. Identifica `youtube_id` da anagrafica
-2. Recupera JSON digest: `/data/digest/{youtube_id}.json`
-3. Usa il sommario per analisi veloce o approfondimenti
-
-## Informazioni Tecniche
-
-### Schema Anagrafica (CSV)
-Colonne: numero_seduta, data_seduta, data_video, ora_video, youtube_id, odg_url, resoconto_stenografico_url, duration_minutes, last_check, url_video_ars, categoria_principale, altri campi
-
-### Schema Digest (JSON)
-Campi: youtube_id, numero_seduta, data, argomenti (array), disegni_discussi (array), sommario, decisioni_principali, token_count
-
-### Licenza Dati
-I dati sono derivati da fonti pubbliche dell'Assemblea Regionale Siciliana. Il software di estrazione è open source.
-
-## Repository e Docs
-
-- **Repository GitHub**: https://github.com/aborruso/ars_sicilia
-- **Sito Web**: https://aborruso.github.io/ars_sicilia/
-- **Documentazione completa**: https://github.com/aborruso/ars_sicilia#readme
-- **Issues e feature requests**: https://github.com/aborruso/ars_sicilia/issues
-
-## Contatti
-
-Per domande su dati, metodologia o integrazioni, apri una GitHub issue nel repository.
+- [Repository](https://github.com/aborruso/ars_sicilia)
+- [Segnalare un errore](https://github.com/aborruso/ars_sicilia/issues)

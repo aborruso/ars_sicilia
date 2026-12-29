@@ -60,7 +60,7 @@ La bozza di settembre (`src/pages/strumenti.md`, voce di menu, voce in LOG) non 
 
 - [x] VHS e shot-scraper provati e scartati per il video finale (finestre, percorsi personali, poco leggibile)
 - [x] Video con hyperframes, terminale neutro, dalla conversazione vera del 29/12: `public/strumenti/tre-domande.mp4`. Sorgente e risposte integrali in `scripts/video-strumenti/`
-- [ ] Approvazione del video
+- [x] Video pubblicato con l'ok dell'utente (2026-12-29)
 
 ## Fase 6b - pagina dei feed
 
@@ -70,4 +70,5 @@ La bozza di settembre (`src/pages/strumenti.md`, voce di menu, voce in LOG) non 
 ## Fase 7 - chiusura
 
 - [x] Build finale, voce in LOG.md, ritocchi da Modern Web Guidance (2026-12-29)
-- [ ] Commit e push, su via dell'utente
+- [x] Commit e push (1b8be0b), sito online verificato il 2026-12-29
+- [ ] Provare l'anteprima dei link su WhatsApp o LinkedIn

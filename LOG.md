@@ -9,6 +9,13 @@
 - `og-default.png` non esisteva (404) e l'anteprima sui social mancava: creato.
 - Caratteri ospitati sul sito al posto di Google Fonts, contrasto dei testi, un solo `h1` per pagina, etichetta del menu in italiano, feed dichiarato nell'intestazione. Lighthouse su 6 pagine: accessibilità da 94-96 a 98-100, prestazioni 95-100.
 
+## Info, home, Cerca e `llms.txt`
+
+- `llms.txt` rimandava a `/data/...`, che sul sito risponde 404, a un video inesistente e a uno schema dei digest non reale: riscritto con gli indirizzi raw di GitHub, tutti verificati.
+- Pagina Info: ricerca, feed, CLI, dati aperti, data di inizio dell'archivio, come segnalare un errore. Nei crediti Gemini 2.5 Flash al posto di Claude AI.
+- Pagina Cerca: avviso che è una versione di prova su abbonamento gratuito, non adatta a molti utenti insieme.
+- Rimandi a Cerca, Strumenti e Feed dalla home; a Strumenti dalla pagina Cerca e dal piè di pagina. README allineato.
+
 # 2026-12-28
 
 ## Digest della seduta 288: due voti finali, non uno

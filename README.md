@@ -15,7 +15,9 @@
 - ✅ **Video YouTube ricercabili** - Metadati strutturati, playlist annuali, token univoci
 - ✅ **Digest AI automatici** - Sintesi generate da trascrizioni video con LLM
 - ✅ **Estrazione disegni legge** - Dati legislativi estratti da PDF ordini del giorno
-- ✅ **Feed RSS pubblico** - Aggiornamenti automatici ultimi 20 video con digest disponibile
+- ✅ **Ricerca nelle trascrizioni** - Per significato, con il link al punto del video
+- ✅ **[Feed RSS](https://aborruso.github.io/ars_sicilia/feed/)** - Ultimi 20 video con digest disponibile e iter di un singolo disegno di legge
+- ✅ **[Strumenti](https://aborruso.github.io/ars_sicilia/strumenti/)** - La CLI `ars-sicilia` per interrogare gli archivi dell'ARS con un assistente AI
 - ✅ **Design accessibile** - WCAG 2.1 AA, mobile-first, semantic HTML
 - ✅ **Dati aperti** - CSV, JSONL, JSON pubblicamente accessibili
 
@@ -30,7 +32,7 @@ Il progetto è composto da tre livelli:
 Sito statico generato a build-time con design system "Editorial Civic":
 
 - **Tecnologie**: Astro 5.0, Tailwind CSS 3.4, TypeScript
-- **Pagine**: Homepage, lista sedute paginata, singola seduta, singolo video, categorie, About
+- **Pagine**: Homepage, lista sedute paginata, singola seduta, singolo video, categorie, Cerca, Strumenti, Feed, About
 - **SEO**: Sitemap automatico, structured data (Schema.org VideoObject), OpenGraph
 - **Hosting**: GitHub Pages con deploy automatico
 - **Design**: Palette istituzionale (Navy, Ambra, Salvia), tipografia editoriale (Fraunces + Manrope)
