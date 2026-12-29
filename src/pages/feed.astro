@@ -1,0 +1,121 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+
+const FEED_SEDUTE = new URL('/ars_sicilia/rss.xml', Astro.site).href;
+const FEED_DDL = 'https://ars-iter-rss.andy-pr.workers.dev/ddl';
+---
+
+<PageLayout
+  title="Feed RSS: seguire l'ARS senza tornare sul sito"
+  description="Due feed RSS per seguire l'Assemblea Regionale Siciliana: i nuovi video delle sedute e l'iter di un singolo disegno di legge"
+>
+  <article class="prose prose-gray max-w-none">
+    <h1>Seguire l'ARS senza tornare sul sito</h1>
+
+    <p>
+      Un feed RSS è un indirizzo che un programma controlla al posto tuo: quando c'è una novità, te la mostra. Qui trovi quello principale del sito, sulle sedute dell'Aula, e uno nuovo per seguire un singolo disegno di legge.
+    </p>
+
+    <h2>Il feed principale: le nuove sedute</h2>
+    <p>
+      Contiene gli ultimi 20 video delle sedute d'Aula che hanno già una sintesi, con il link alla pagina di ciascuno. Una seduta può avere più video, quindi più voci.
+    </p>
+    <div class="not-prose flex flex-col sm:flex-row gap-3 my-4">
+      <input id="feed-sedute" type="text" readonly value={FEED_SEDUTE} aria-label="Indirizzo del feed delle sedute" class="flex-1 min-w-0 px-3 py-2.5 border border-warm-300 rounded-lg bg-white text-sm" />
+      <button type="button" data-copia="feed-sedute" class="px-5 py-2.5 bg-navy-800 text-white font-semibold rounded-lg hover:bg-navy-900">Copia</button>
+    </div>
+
+    <h2>Seguire un disegno di legge</h2>
+    <p>
+      Ogni disegno di legge ha il suo feed, con gli ultimi 10 passaggi: assegnazioni, esami in commissione, ordini del giorno dell'Aula, approvazione, pubblicazione in Gazzetta. Scrivi il numero e copia l'indirizzo.
+    </p>
+    <form id="form-ddl" class="not-prose flex flex-wrap items-end gap-3 my-4">
+      <label class="text-sm font-semibold text-navy-800">Legislatura
+        <select id="ddl-leg" class="block mt-1 px-3 py-2.5 border border-warm-300 rounded-lg bg-white font-normal">
+          <option value="18">XVIII (in corso)</option>
+          <option value="17">XVII</option>
+          <option value="16">XVI</option>
+        </select>
+      </label>
+      <label class="text-sm font-semibold text-navy-800">Numero del disegno di legge
+        <input id="ddl-num" type="text" inputmode="numeric" pattern="[0-9]+" value="1153" required class="block mt-1 w-40 px-3 py-2.5 border border-warm-300 rounded-lg bg-white font-normal" />
+      </label>
+    </form>
+    <div class="not-prose flex flex-col sm:flex-row gap-3 my-4">
+      <input id="feed-ddl" type="text" readonly value={`${FEED_DDL}/18/1153/rss`} data-base={FEED_DDL} aria-label="Indirizzo del feed del disegno di legge" class="flex-1 min-w-0 px-3 py-2.5 border border-warm-300 rounded-lg bg-white text-sm" />
+      <button type="button" data-copia="feed-ddl" class="px-5 py-2.5 bg-navy-800 text-white font-semibold rounded-lg hover:bg-navy-900">Copia</button>
+      <a id="prova-ddl" href={`${FEED_DDL}/18/1153/rss`} target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 text-center border border-warm-300 text-navy-800 font-semibold rounded-lg hover:bg-warm-100">Prova</a>
+    </div>
+    <p id="esito-copia" role="status" class="text-sm"></p>
+    <h3>Il feed è già nella scheda del disegno di legge</h3>
+    <p>
+      Se non conosci il numero, cerca l'atto fra i <a href="/ars_sicilia/ddl/1/">disegni di legge</a> di questo sito: in fondo a ogni scheda c'è il link «Segui l'iter (RSS)», che è lo stesso indirizzo. Lì trovi quelli messi all'ordine del giorno dell'Aula; per gli altri c'è la <a href="https://dati.ars.sicilia.it/home/cerca/221.jsp">ricerca dell'Assemblea</a>.
+    </p>
+    <figure>
+      <a href="/ars_sicilia/ddl/1/"><img src="/ars_sicilia/feed/segui-iter.webp" alt="Scheda del disegno di legge 1251 su questo sito: in basso, evidenziato, il link «Segui l'iter (RSS)»" width="1752" height="686" loading="lazy" /></a>
+      <figcaption>La scheda del disegno di legge 1251, la legge di stabilità 2027-2029, con il link al suo feed.</figcaption>
+    </figure>
+
+    <h2>Come si usa un feed</h2>
+    <ol>
+      <li>Scegli un lettore di feed, per esempio <a href="https://feedly.com">Feedly</a>, <a href="https://www.inoreader.com">Inoreader</a> o <a href="https://www.thunderbird.net/it/">Thunderbird</a>.</li>
+      <li>Copia da questa pagina l'indirizzo del feed.</li>
+      <li>Incollalo nel lettore, alla voce per aggiungere una fonte o un abbonamento.</li>
+    </ol>
+    <p>Non serve registrarsi su questo sito. Se apri l'indirizzo nel browser vedi del codice: è normale, è scritto per i programmi.</p>
+
+    <h2>Cosa sapere sul feed dei disegni di legge</h2>
+    <ul>
+      <li>Un passaggio compare quando gli uffici dell'ARS lo registrano, anche giorni dopo.</li>
+      <li>«All'ordine del giorno dell'Aula» vuol dire che il disegno di legge era in programma, non che sia stato discusso o votato.</li>
+      <li>In pochi casi lo stesso numero indica atti diversi, per esempio il 1145. Il feed allora non è disponibile, e con «Prova» si vede l'elenco.</li>
+    </ul>
+  </article>
+</PageLayout>
+
+<script>
+  function avvia() {
+    const uscita = document.querySelector<HTMLInputElement>('#feed-ddl');
+    if (!uscita) return;
+    const leg = document.querySelector<HTMLSelectElement>('#ddl-leg')!;
+    const num = document.querySelector<HTMLInputElement>('#ddl-num')!;
+    const prova = document.querySelector<HTMLAnchorElement>('#prova-ddl')!;
+    const copiaDdl = document.querySelector<HTMLButtonElement>('[data-copia="feed-ddl"]')!;
+    const esito = document.querySelector('#esito-copia')!;
+
+    // lo stato sta nell'URL, così la pagina si può condividere già compilata
+    const p = new URLSearchParams(location.search);
+    if (/^(16|17|18)$/.test(p.get('leg') ?? '')) leg.value = p.get('leg')!;
+    if (/^\d+$/.test(p.get('ddl') ?? '')) num.value = p.get('ddl')!;
+
+    const aggiorna = (scriviUrl: boolean) => {
+      const n = num.value.trim();
+      const valido = /^[1-9]\d*$/.test(n);
+      uscita.value = valido ? `${uscita.dataset.base}/${leg.value}/${n}/rss` : '';
+      copiaDdl.disabled = !valido;
+      prova.hidden = !valido;
+      if (valido) prova.href = uscita.value;
+      if (scriviUrl && valido) history.replaceState(history.state, '', `?leg=${leg.value}&ddl=${n}`);
+    };
+    leg.addEventListener('change', () => aggiorna(true));
+    num.addEventListener('input', () => aggiorna(true));
+    document.querySelector('#form-ddl')!.addEventListener('submit', (e) => e.preventDefault());
+    aggiorna(false);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copia]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        const campo = document.getElementById(b.dataset.copia!) as HTMLInputElement;
+        campo.select();
+        try {
+          await navigator.clipboard.writeText(campo.value);
+          b.textContent = 'Copiato';
+          esito.textContent = 'Indirizzo copiato: ora incollalo nel tuo lettore di feed.';
+          setTimeout(() => (b.textContent = 'Copia'), 2000);
+        } catch {
+          esito.textContent = 'Copia non riuscita: l\'indirizzo è selezionato, copialo a mano.';
+        }
+      })
+    );
+  }
+  document.addEventListener('astro:page-load', avvia);
+</script>

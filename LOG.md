@@ -1,3 +1,14 @@
+# 2026-12-29
+
+## Pagine `/strumenti` e `/feed`, ritocchi al sito
+
+- `/strumenti` riscritta: la CLI ars-sicilia come unico punto da cui interrogare i dodici archivi dell'ARS, con la skill come raccomandazione forte e le domande di esempio provate con un assistente AI (8 tenute, 1 tolta). Descrive la versione 2026.12.2.
+- Video `public/strumenti/tre-domande.mp4`, ricostruzione grafica di una conversazione vera; dati ricontrollati sulle fonti. Sorgente e risposte integrali in `scripts/video-strumenti/`.
+- `/feed`: feed principale delle sedute e feed dell'iter di un singolo ddl, con campo per comporre l'indirizzo (stato nell'URL, `?leg=18&ddl=1251`). Il tasto RSS porta qui; `rss.xml` non cambia.
+- Menu a scomparsa fino a 1024 px: con la nuova voce le altre uscivano dallo schermo.
+- `og-default.png` non esisteva (404) e l'anteprima sui social mancava: creato.
+- Caratteri ospitati sul sito al posto di Google Fonts, contrasto dei testi, un solo `h1` per pagina, etichetta del menu in italiano, feed dichiarato nell'intestazione. Lighthouse su 6 pagine: accessibilità da 94-96 a 98-100, prestazioni 95-100.
+
 # 2026-12-28
 
 ## Digest della seduta 288: due voti finali, non uno
@@ -81,6 +92,16 @@
 
 - `generate_digests.sh` esce 1 se ci sono falliti; nel workflow lo step ha `continue-on-error` (le trascrizioni scaricate vengono comunque committate) e un passo finale marca rosso il job dopo il commit.
 - Verificato in CI su un branch usa-e-getta senza il digest della 271: rigenerato al primo tentativo con le versioni non pinnate.
+
+## Nuova pagina `/strumenti`: la CLI degli archivi ARS
+
+- `src/pages/strumenti.md`, stessa forma di `about.md` (layout iniettato da `remark-default-layout.mjs`). Spiega `ars-sicilia-pp-cli` a un pubblico non sviluppatore: cosa chiede, come si installa, esempi, cosa citare, limiti.
+- Voce "Strumenti" nel menu (`Header.astro`), con stato attivo su `/strumenti`.
+- Ogni comando in pagina è stato eseguito sul binario 2026.9.3; l'output riportato è quello reale, troncato dove lungo ma non riscritto. In `doctor` il path della home è stato reso generico.
+- Verificati con `curl`: pagina del progetto su GitHub, tag delle release e modulo Go sul proxy, tutti 200. I comandi di installazione in pagina non sono dedotti dal README.
+- Due cose verificate prima di scrivere: `sql` non è un sottocomando (l'accesso SQL è il file SQLite prodotto da `sync`), e le feature ancora non rilasciate del binario locale (`resoconti get --con-testo`) restano fuori.
+- Paragrafo sulla citabilità dei link: gli URL di risultato con `icaDocId` sono di sessione (verificato: 302 fuori sessione), quello da citare è `permalink` con `docno` (verificato: 200).
+- Piano in `tasks/todo-pagina-cli.md`.
 
 # 2026-08-12
 

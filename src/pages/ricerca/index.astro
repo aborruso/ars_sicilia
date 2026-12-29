@@ -89,7 +89,7 @@ const videoMap = Object.fromEntries(
   )}
   <div id="trs-results" class="space-y-6"></div>
 
-  <p class="text-xs text-warm-400 mt-8">
+  <p class="text-xs text-warm-500 mt-8">
     Powered by <a href="https://developers.cloudflare.com/ai-search/" target="_blank" rel="noopener noreferrer" class="underline hover:text-amber-600">Cloudflare AI Search</a>
   </p>
 
@@ -149,7 +149,7 @@ const videoMap = Object.fromEntries(
         ? `<span class="px-2 py-0.5 bg-navy-100 text-navy-800 rounded font-mono text-xs">dal minuto ${toHms(seconds)}</span>`
         : '';
       const score = chunk.score != null
-        ? `<span class="text-xs text-warm-400" title="rilevanza">${(chunk.score * 100).toFixed(0)}%</span>`
+        ? `<span class="text-xs text-warm-500" title="rilevanza">${(chunk.score * 100).toFixed(0)}%</span>`
         : '';
       return `
         <article class="card p-6">

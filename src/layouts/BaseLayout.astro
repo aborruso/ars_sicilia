@@ -1,6 +1,8 @@
 ---
 import { ViewTransitions } from 'astro:transitions';
 import '../styles/global.css';
+import fraunces from '../assets/fonts/fraunces-latin.woff2?url';
+import manrope from '../assets/fonts/manrope-latin.woff2?url';
 
 interface Props {
   title: string;
@@ -28,6 +30,9 @@ const fullOgImage = new URL(ogImage, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/ars_sicilia/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={manrope} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fraunces} crossorigin />
+    <link rel="alternate" type="application/rss+xml" title="ARS Sicilia - Sedute" href="/ars_sicilia/rss.xml" />
     <link rel="canonical" href={canonicalURL} />
 
     <title>{title} | ARS Sicilia</title>
