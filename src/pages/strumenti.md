@@ -100,7 +100,7 @@ Non serve un account per consultare gli archivi, che sono pubblici. L'assistente
 
 ### Con un assistente a riga di comando
 
-Il modo più semplice è farlo fare all'assistente: nel [README del progetto](https://github.com/mvanhorn/printing-press-library/tree/main/library/other/ars-sicilia), alla sezione «Inizia con un assistente AI», c'è un testo da copiare e incollare. L'assistente controlla cosa manca, chiede il permesso prima di installare e apre un primo disegno di legge.
+Il modo più semplice è farlo fare all'assistente: nella [pagina del progetto su Printing Press](https://printingpress.dev/library/other/ars-sicilia), alla sezione «Inizia con un assistente AI», c'è un testo da copiare e incollare. L'assistente controlla cosa manca, chiede il permesso prima di installare e apre un primo disegno di legge.
 
 Se preferisci farlo a mano, con [Node](https://nodejs.org) e [Go](https://go.dev/dl/) (1.26.12 o successivo) già installati, questo comando installa insieme la CLI e la skill, ed è la strada consigliata:
 
@@ -120,7 +120,7 @@ C'è un'estensione che non richiede né Node né Go, da affiancare al plugin che
 
 ### Con altri programmi
 
-Per Codex, Gemini CLI, Cursor, VS Code e altri le istruzioni sono nel [README](https://github.com/mvanhorn/printing-press-library/tree/main/library/other/ars-sicilia). Il server gira sul tuo computer, quindi non funziona dagli assistenti usati nel browser o sul telefono.
+Per Codex, Gemini CLI, Cursor, VS Code e altri le istruzioni sono nella stessa [pagina del progetto](https://printingpress.dev/library/other/ars-sicilia). Il server gira sul tuo computer, quindi non funziona dagli assistenti usati nel browser o sul telefono.
 
 ## Cosa sapere prima di fidarsi
 
@@ -144,7 +144,7 @@ ars-sicilia-pp-cli ddl iter 18 1153
 ars-sicilia-pp-cli interrogazioni cerca --legisl 18 --testo "liste d'attesa" --limit 20
 ```
 
-Con `--csv` o `--json` i risultati si portano in un foglio di calcolo o in uno script. `ars-sicilia-pp-cli --help` elenca tutti i comandi. Il codice e la documentazione sono su [GitHub](https://github.com/mvanhorn/printing-press-library/tree/main/library/other/ars-sicilia).
+Con `--csv` o `--json` i risultati si portano in un foglio di calcolo o in uno script. `ars-sicilia-pp-cli --help` elenca tutti i comandi. La documentazione è su [Printing Press](https://printingpress.dev/library/other/ars-sicilia), il codice su [GitHub](https://github.com/mvanhorn/printing-press-library/tree/main/library/other/ars-sicilia).
 
 Pagina aggiornata il 29 dicembre 2026, alla versione 2026.12.2.
 

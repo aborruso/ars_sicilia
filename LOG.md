@@ -1,3 +1,8 @@
+# 2026-12-30
+
+- `/strumenti` e `llms.txt` rimandano alla [scheda della CLI su Printing Press](https://printingpress.dev/library/other/ars-sicilia) invece che alla cartella su GitHub, che resta per il codice.
+- `docs/valutazione-rag-cloudflare.md`: costi e quote reali di Cloudflare AI Search, numeri dell'archivio aggiornati.
+
 # 2026-12-29
 
 ## Pagine `/strumenti` e `/feed`, ritocchi al sito

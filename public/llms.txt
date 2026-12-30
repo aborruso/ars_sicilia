@@ -32,7 +32,7 @@ Non tutti i video hanno trascrizione e sintesi. Un disegno di legge si collega a
 
 ## Atti dell'ARS non presenti in questo sito
 
-Leggi, interrogazioni, mozioni, resoconti, lavori delle commissioni e sedute precedenti si interrogano con la CLI `ars-sicilia`, che legge gli archivi pubblici dell'Assemblea. [Istruzioni e skill per assistenti AI](https://github.com/mvanhorn/printing-press-library/tree/main/library/other/ars-sicilia).
+Leggi, interrogazioni, mozioni, resoconti, lavori delle commissioni e sedute precedenti si interrogano con la CLI `ars-sicilia`, che legge gli archivi pubblici dell'Assemblea. [Istruzioni e skill per assistenti AI](https://printingpress.dev/library/other/ars-sicilia).
 
 ## Codice e segnalazioni
 
