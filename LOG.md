@@ -1,5 +1,6 @@
 # 2026-12-31
 
+- `/strumenti/`: ogni titolo di sezione è un link a sé stesso, con un `#` che compare al passaggio del mouse. Si attiva nelle pagine Markdown con `ancore: true` nel frontmatter (`src/lib/rehype-heading-anchors.mjs`). Id senza accenti: cambiano `per-chi-è` e `una-domanda-più-banche-dati`.
 - Pagina `/ricerca/` ancora online ma non più segnalata: tolta da menu, home, Info, `llms.txt` e sitemap, con `noindex`. Il piano gratuito permette troppo poche ricerche. Resta apribile da chi ha l'indirizzo.
 
 # 2026-12-30

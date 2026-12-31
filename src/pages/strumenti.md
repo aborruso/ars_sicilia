@@ -1,6 +1,7 @@
 ---
 title: "Fare domande agli archivi dell'ARS"
 description: "Uno strumento libero per interrogare da un unico punto, con l'aiuto di un assistente AI, i dodici archivi dell'Assemblea Regionale Siciliana: leggi, disegni di legge, interrogazioni, mozioni, resoconti"
+ancore: true
 ---
 
 <article class="prose prose-gray max-w-none">

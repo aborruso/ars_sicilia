@@ -161,3 +161,29 @@
     @apply bg-gradient-to-r from-amber-600 to-amber-500 bg-clip-text text-transparent;
   }
 }
+
+/* Titoli con ancora: il # compare al passaggio del mouse o col focus.
+   Fuori da @layer: la classe nasce in un plugin .mjs e Tailwind la scarterebbe. */
+.prose .heading-anchor {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.heading-anchor::after {
+  content: '#'; /* per i browser senza testo alternativo in content */
+  content: '#' / '';
+  @apply ml-2 text-amber-700 opacity-0 transition-opacity;
+}
+
+.heading-anchor:hover::after,
+.heading-anchor:focus-visible::after {
+  @apply opacity-100;
+}
+
+/* Touch: niente hover, il # resta visibile */
+@media (hover: none) {
+  .heading-anchor::after {
+    @apply opacity-100;
+  }
+}

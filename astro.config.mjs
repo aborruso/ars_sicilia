@@ -4,6 +4,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import remarkDefaultLayout from './src/lib/remark-default-layout.mjs';
+import rehypeHeadingAnchors from './src/lib/rehype-heading-anchors.mjs';
 
 // Redirect dai vecchi slug categoria (pre-vocabolario controllato) ai nuovi.
 // Stessa logica di slugify in src/lib/utils.ts.
@@ -38,6 +39,7 @@ export default defineConfig({
   ],
   markdown: {
     remarkPlugins: [[remarkDefaultLayout, { layout: 'src/layouts/PageLayout.astro' }]],
+    rehypePlugins: [rehypeHeadingAnchors],
   },
   output: 'static',
   build: {
