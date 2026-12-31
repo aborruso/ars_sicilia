@@ -33,7 +33,7 @@ export default defineConfig({
   redirects: categoryRedirects,
   integrations: [
     tailwind(),
-    sitemap({ filter: (page) => !page.includes('/labs/') }),
+    sitemap({ filter: (page) => !page.includes('/labs/') && !page.includes('/ricerca/') }),
     mdx(),
   ],
   markdown: {

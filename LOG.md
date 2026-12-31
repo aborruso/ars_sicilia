@@ -1,3 +1,7 @@
+# 2026-12-31
+
+- Pagina `/ricerca/` ancora online ma non più segnalata: tolta da menu, home, Info, `llms.txt` e sitemap, con `noindex`. Il piano gratuito permette troppo poche ricerche. Resta apribile da chi ha l'indirizzo.
+
 # 2026-12-30
 
 - `/strumenti` e `llms.txt` rimandano alla [scheda della CLI su Printing Press](https://printingpress.dev/library/other/ars-sicilia) invece che alla cartella su GitHub, che resta per il codice.
