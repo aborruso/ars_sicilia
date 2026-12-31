@@ -128,7 +128,8 @@ Per Codex, Gemini CLI, Cursor, VS Code e altri le istruzioni sono nella stessa [
 - **L'AI può sbagliare.** In una delle prove per questa pagina ha detto che un'[interrogazione](https://dati.ars.sicilia.it/icaro/default.jsp?icaDB=233&icaQuery=docno%2827538%29) non aveva avuto risposta, perché non aveva letto la scheda per intero. Apri il link alla fonte prima di citare o pubblicare.
 - **Gli atti vengono pubblicati in ritardo**, da qualche giorno a oltre un mese secondo l'archivio. Un atto recente che non si trova può non essere ancora uscito.
 - **Un elenco può essere parziale.** Quando i risultati sono tagliati il programma lo segnala: in quel caso chiedi all'assistente di andare avanti.
-- **Alcune cose non ci sono**: come ha votato ciascun deputato, presenze e assenze, un archivio degli emendamenti. I numeri complessivi di un voto invece si trovano nel testo dei resoconti, che per le sedute recenti spesso manca.
+- **Come ha votato ciascun deputato lo strumento non lo dice.** Il testo dei resoconti che legge riporta solo i numeri complessivi di un voto, e per le sedute recenti spesso manca. Quando il voto è nominale, i nomi si trovano in diversi PDF dei resoconti definitivi, a volte anche con gli assenti: per esempio in [quello della seduta 300 del 17 novembre 2021](https://dati.ars.sicilia.it/bd/resoconti/file/17_2021_11_17_300_D.pdf?id=858e1872-cff0-49e8-a55d-4d066c0f25f3), al voto sull'articolo 2.
+- **Alcuni archivi non ci sono**: uno delle presenze e delle assenze, uno degli emendamenti.
 - **Non è un servizio ufficiale dell'ARS.** Legge archivi pubblici e non modifica nulla.
 
 ## Per chi vuole usare i comandi a mano
