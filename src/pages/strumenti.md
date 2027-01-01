@@ -146,7 +146,9 @@ ars-sicilia-pp-cli ddl iter 18 1153
 ars-sicilia-pp-cli interrogazioni cerca --legisl 18 --testo "liste d'attesa" --limit 20
 ```
 
-Con `--csv` o `--json` i risultati si portano in un foglio di calcolo o in uno script. `ars-sicilia-pp-cli --help` elenca tutti i comandi. La documentazione è su [Printing Press](https://printingpress.dev/library/other/ars-sicilia), il codice su [GitHub](https://github.com/mvanhorn/printing-press-library/tree/main/library/other/ars-sicilia).
+Con `--csv` o `--json` i risultati si portano in un foglio di calcolo o in uno script. La documentazione è su [Printing Press](https://printingpress.dev/library/other/ars-sicilia), il codice su [GitHub](https://github.com/aborruso/ars-sicilia-pp-cli).
+
+`ars-sicilia-pp-cli --help` elenca tutti i comandi, e ogni comando ha il suo `--help`. Questo aiuto è stato progettato proprio per essere dato in pasto a un orchestratore AI, cioè a un programma che decide da solo quali strumenti usare: leggendolo, capisce in autonomia quali comandi ci sono e come usarli.
 
 Pagina aggiornata il 29 dicembre 2026, alla versione 2026.12.2.
 

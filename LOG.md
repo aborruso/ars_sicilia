@@ -1,5 +1,10 @@
+# 2027-01-01
+
+- `/strumenti/`: il link al codice della CLI porta al repo sorgente `aborruso/ars-sicilia-pp-cli`, non più alla copia in printing-press-library.
+
 # 2026-12-31
 
+- `/strumenti/`, sezione sui comandi a mano: l'help della CLI è pensato per essere letto da un orchestratore AI, che ne ricava da solo come usarla.
 - `/strumenti/`: corretta la frase sui voti dei singoli deputati. La CLI non li dà perché il testo che legge ha solo i totali, ma con il voto nominale i nomi stanno in diversi PDF dei resoconti definitivi (controllato sulla 17/300; testo della CLI controllato su 17/300 e 18/125).
 - `/strumenti/`: ogni titolo di sezione è un link a sé stesso, con un `#` che compare al passaggio del mouse. Si attiva nelle pagine Markdown con `ancore: true` nel frontmatter (`src/lib/rehype-heading-anchors.mjs`). Id senza accenti: cambiano `per-chi-è` e `una-domanda-più-banche-dati`.
 - Pagina `/ricerca/` ancora online ma non più segnalata: tolta da menu, home, Info, `llms.txt` e sitemap, con `noindex`. Il piano gratuito permette troppo poche ricerche. Resta apribile da chi ha l'indirizzo.
